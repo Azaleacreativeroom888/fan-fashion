@@ -440,6 +440,9 @@ section { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--edge); }
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--edge) 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
 }
 
 .feature-link-box {
@@ -1057,4 +1060,52 @@ section { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--edge); }
   color: var(--ink-soft);
   opacity: 0.85;
   margin-top: 20px;
+}
+
+/* ---------- Glossary list (report2.html) ---------- */
+
+.term-list {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 52px) var(--edge) clamp(72px, 9vw, 120px);
+  display: grid;
+  gap: 16px;
+}
+
+.term-box {
+  background: var(--ivory);
+  border: 2px solid var(--rose-deep);
+  border-radius: 2px;
+  padding: 22px 26px 24px;
+}
+
+.term-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.term-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--rose-deep);
+  margin: 0;
+}
+
+.term-field {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--sky-deep);
+  border: 1px solid var(--sky);
+  padding: 2px 12px;
+}
+
+.term-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 2;
+  color: var(--ink);
 }
