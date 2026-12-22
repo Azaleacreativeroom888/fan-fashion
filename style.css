@@ -1064,48 +1064,89 @@ section { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--edge); }
 
 /* ---------- Glossary list (report2.html) ---------- */
 
+.term-count {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 28px var(--edge) 0;
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--sky-deep);
+}
+
 .term-list {
   max-width: 740px;
   margin: 0 auto;
-  padding: clamp(36px, 5vw, 52px) var(--edge) clamp(72px, 9vw, 120px);
+  padding: 18px var(--edge) clamp(72px, 9vw, 120px);
   display: grid;
-  gap: 16px;
+  gap: 22px;
 }
 
 .term-box {
-  background: var(--ivory);
+  background: #FFFDFC;
   border: 2px solid var(--rose-deep);
   border-radius: 2px;
-  padding: 22px 26px 24px;
+  overflow: hidden;
 }
 
-.term-head {
+.term-title {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  margin-bottom: 12px;
+  gap: 14px;
+  padding: 14px 22px;
+  background: var(--rose-soft);
+  border-bottom: 2px solid var(--rose-deep);
+}
+
+.term-no {
+  font-family: var(--font-accent);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--rose-deep);
+  opacity: 0.75;
 }
 
 .term-name {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 20px;
+  font-weight: 600;
+  font-size: 21px;
   color: var(--rose-deep);
   margin: 0;
 }
 
-.term-field {
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--sky-deep);
-  border: 1px solid var(--sky);
-  padding: 2px 12px;
+.term-rows { margin: 0; }
+
+.term-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: start;
+  gap: 16px;
+  padding: 16px 22px;
 }
 
-.term-desc {
+.term-row + .term-row { border-top: 1px dashed var(--rose-soft); }
+
+.term-row dt {
+  justify-self: start;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  background: var(--sky);
+  padding: 3px 0;
+  width: 100%;
+  text-align: center;
+}
+
+.term-row dd {
   margin: 0;
   font-size: 14.5px;
-  line-height: 2;
+  line-height: 1.95;
   color: var(--ink);
+}
+
+.term-row dd.field { font-weight: 500; color: var(--rose-deep); padding-top: 2px; }
+
+@media (max-width: 520px) {
+  .term-row { grid-template-columns: 1fr; gap: 8px; }
+  .term-row dt { width: 64px; }
 }
